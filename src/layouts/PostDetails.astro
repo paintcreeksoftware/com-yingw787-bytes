@@ -14,6 +14,7 @@ import { slugifyStr } from "@/utils/slugify";
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
 import IconChevronRight from "@/assets/icons/IconChevronRight.svg";
 import { SITE } from "@/config";
+import katexStylesheet from "katex/dist/katex.min.css?url";
 
 type Props = {
   post: CollectionEntry<"blog">;
@@ -34,7 +35,7 @@ const {
   hideEditPost,
 } = post.data;
 
-const { Content } = await render(post);
+const { Content, remarkPluginFrontmatter } = await render(post);
 
 const layoutProps = {
   title: `${title} | ${SITE.title}`,
@@ -62,6 +63,11 @@ const nextPost =
 ---
 
 <Layout {...layoutProps}>
+  {
+    remarkPluginFrontmatter.hasMath && (
+      <link slot="head" rel="stylesheet" href={katexStylesheet} />
+    )
+  }
   <Header />
   <BackButton />
   <main

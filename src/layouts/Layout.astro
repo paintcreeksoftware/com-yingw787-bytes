@@ -115,10 +115,7 @@ const structuredData = {
       href={new URL("rss.xml", Astro.site)}
     />
 
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/katex@0.16.44/dist/katex.min.css"
-    />
+    <slot name="head" />
 
     <meta name="theme-color" content="" />
 
