@@ -20,7 +20,7 @@ the final spec pretty closely.
 Along the way, I've learned a good deal since I first started working on this
 project a few months ago. Much of this stuff I've distilled in a "Things I've
 learned this week" section of the [weekly progress updates I've regularly
-published here](/categories/tinydevcrm/). I'll probably share a bit more about
+published here](/tags/tinydevcrm/). I'll probably share a bit more about
 those lessons after shipping the MVP.
 
 The biggest thing I've learned is just how much mileage you can get out of your

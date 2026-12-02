@@ -184,11 +184,11 @@ const nextPost =
   }
   updateScrollProgress();
 
-  /** Attaches links to headings in the document,
+  /** Attaches links to headings in the article,
    *  allowing sharing of sections easily */
   function addHeadingLinks() {
     const headings = Array.from(
-      document.querySelectorAll("h2, h3, h4, h5, h6")
+      document.querySelectorAll("#article :is(h2, h3, h4, h5, h6)[id]")
     );
     for (const heading of headings) {
       heading.classList.add("group");
@@ -196,6 +196,10 @@ const nextPost =
       link.className =
         "heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
       link.href = "#" + heading.id;
+      link.setAttribute(
+        "aria-label",
+        `Link to section: ${heading.textContent.trim()}`
+      );
 
       const span = document.createElement("span");
       span.ariaHidden = "true";
