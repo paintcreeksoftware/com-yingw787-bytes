@@ -28,11 +28,11 @@ const {
   scrollSmooth = false,
 } = Astro.props;
 
-const structuredData = {
+const structuredData = pubDatetime && {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: `${title}`,
-  datePublished: `${pubDatetime?.toISOString()}`,
+  datePublished: pubDatetime.toISOString(),
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),
   author: [
     {
@@ -48,7 +48,7 @@ const structuredData = {
 <html
   dir={SITE.dir}
   lang=`${SITE.lang ?? "en"}`
-  class={`${scrollSmooth && "scroll-smooth"}`}
+  class:list={{ "scroll-smooth": scrollSmooth }}
 >
   <head>
     <meta charset="UTF-8" />
@@ -100,11 +100,15 @@ const structuredData = {
     <meta property="twitter:description" content={description} />
 
     <!-- Google JSON-LD Structured data -->
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={JSON.stringify(structuredData)}
-    />
+    {
+      structuredData && (
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify(structuredData)}
+        />
+      )
+    }
 
     <!-- Enable RSS feed auto-discovery  -->
     <!-- https://docs.astro.build/en/recipes/rss/#enabling-rss-feed-auto-discovery -->
