@@ -1,5 +1,5 @@
 ---
-title: "#lifeprotip: Haskell-inspired \"lifting into structure\" for individual shell commands within a Docker context"
+title: '#lifeprotip: Haskell-inspired "lifting into structure" for individual shell commands within a Docker context'
 pubDatetime: 2020-06-15T12:00:00Z
 description: Applying Haskell's 'lifting into structure' concept to compose individual shell commands cleanly within Docker.
 draft: false
