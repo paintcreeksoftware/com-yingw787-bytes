@@ -167,22 +167,23 @@ const nextPost =
   /** Update the progress bar
    *  when user scrolls */
   function updateScrollProgress() {
-    document.addEventListener("scroll", () => {
-      const winScroll =
-        document.body.scrollTop || document.documentElement.scrollTop;
-      const height =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      if (document) {
-        const myBar = document.getElementById("myBar");
-        if (myBar) {
-          myBar.style.width = scrolled + "%";
-        }
-      }
-    });
+    const winScroll =
+      document.body.scrollTop || document.documentElement.scrollTop;
+    const height =
+      document.documentElement.scrollHeight -
+      document.documentElement.clientHeight;
+    const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+    const myBar = document.getElementById("myBar");
+    if (myBar) {
+      myBar.style.width = scrolled + "%";
+    }
   }
-  updateScrollProgress();
+  document.addEventListener("scroll", updateScrollProgress);
+  document.addEventListener(
+    "astro:before-swap",
+    () => document.removeEventListener("scroll", updateScrollProgress),
+    { once: true }
+  );
 
   /** Attaches links to headings in the document,
    *  allowing sharing of sections easily */
@@ -258,7 +259,9 @@ const nextPost =
   attachCopyButtons();
 
   /* Go to page start after page swap */
-  document.addEventListener("astro:after-swap", () =>
-    window.scrollTo({ left: 0, top: 0, behavior: "instant" })
+  document.addEventListener(
+    "astro:after-swap",
+    () => window.scrollTo({ left: 0, top: 0, behavior: "instant" }),
+    { once: true }
   );
 </script>
